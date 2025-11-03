@@ -65,6 +65,9 @@ INSTALLED_APPS = [
     # Charts
     "apps.charts",
 
+    # Dashboards dash
+    "apps.dashboards_dash",
+
     # Tooling API-GEN
     'rest_framework',            # Include DRF           # <-- NEW 
     'rest_framework.authtoken',  # Include DRF Auth      # <-- NEW   
@@ -123,6 +126,12 @@ if DB_ENGINE and DB_NAME and DB_USERNAME:
         'PASSWORD': DB_PASS,
         'HOST'    : DB_HOST,
         'PORT'    : DB_PORT,
+        'OPTIONS': {
+            'read_default_file': '/opt/lampp/etc/my.cnf',
+            # 💡 CLAVE: Forzar la ruta del socket de XAMPP
+            'unix_socket': '/opt/lampp/var/mysql/mysql.sock', 
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            }
         }, 
     }
 else:
@@ -155,7 +164,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.1/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "es-bo"
 
 TIME_ZONE = "UTC"
 
