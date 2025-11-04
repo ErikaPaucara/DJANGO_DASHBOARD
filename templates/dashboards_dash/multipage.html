@@ -1,0 +1,70 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %}Mulitpage Embebido{% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/ibcs_print.css' %}">
+{% endblock extra_head %}
+
+{% block content %}
+<button class="print-button" onclick="window.print()" style="margin-bottom: 20px; padding: 10px; background-color: #007bff; color: white; border: none; cursor: pointer;">
+        💾 Exportar a PDF (Ctrl+P)
+    </button>
+    
+    <div class="page-container">
+        <h2>{{ titulo_reporte }}</h2>
+        <hr style="border-top: 3px solid black;">
+
+        <div class="grafico-container">
+            <h3>1. Análisis de Regresión (Edad vs. Tarifa)</h3>
+            <img src="{{ grafico_uri_1 }}" 
+                 alt="Gráfico JointPlot Seaborn" 
+                 style="width: 200px; height: auto;">
+        </div>
+
+        <div class="markdown-output" style="margin-bottom: 20px;">
+            {{ descripcion_html|safe }} 
+        </div>
+        
+        <div class="grafico-container">
+            <h3>2. Indicador Clave de Supervivencia</h3>
+            <img src="{{ grafico_uri_2 }}" 
+                 alt="Gráfico BarPlot Matplotlib/Seaborn" 
+                 style="width: 200px; height: auto;">
+        </div>
+        
+        <p style="font-size: 0.7em; text-align: right; margin-top: 30px;">
+            Fuente de datos: Proyecto Interno 2025 | Unidad: RMC
+        </p>
+
+    </div>
+
+
+    <div class="page-container">
+        <h2>{{ titulo_reporte }}</h2>
+        <hr style="border-top: 3px solid black;">
+
+        <div class="grafico-container">
+            <h3>1. Análisis de Regresión (Edad vs. Tarifa)</h3>
+            <img src="{{ grafico_uri_1 }}" 
+                 alt="Gráfico JointPlot Seaborn" 
+                 style="width: 200px; height: auto;">
+        </div>
+
+        <div class="markdown-output" style="margin-bottom: 20px;">
+            {{ descripcion_html|safe }} 
+        </div>
+        
+        <div class="grafico-container">
+            <h3>2. Indicador Clave de Supervivencia</h3>
+            <img src="{{ grafico_uri_2 }}" 
+                 alt="Gráfico BarPlot Matplotlib/Seaborn" 
+                 style="width: 200px; height:auto;">
+        </div>
+        
+        <p style="font-size: 0.7em; text-align: right; margin-top: 30px;">
+            Fuente de datos: Proyecto Interno 2025 | Unidad: RMC
+        </p>
+
+    </div>
+{% endblock content %}

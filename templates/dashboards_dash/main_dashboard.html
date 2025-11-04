@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %}Plotly Grafico{% endblock title %}
+{% block content %}
+<div class="content-wrapper">
+    <section class="content-header">
+        <h1>Plotly Embebido e Imagen Src</h1>
+    </section>
+
+    <section class="content">        
+            {{plot_1|safe}}            
+            <img src="{% static 'img/raul_funko.png' %}" alt="Imagen de ejemplo" width="200" height="auto">        
+    </section>
+</div>
+{% endblock content %}
