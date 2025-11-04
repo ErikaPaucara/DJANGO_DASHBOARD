@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% load static %}
+{% block title %}Dash Embebido{% endblock title %}
+{% block content %}
+<div class="content-wrapper">
+    <section class="content-header">
+        <h1>Grafico Seaborn en Django</h1>
+    </section>
+
+    <div style="text-align: center;">
+        <img src="{{ grafico_data_uri }}" alt="Gráfico de Matplotlib" style="max-width: 100%; height: auto;">
+    </div>
+</div>
+{% endblock content %}

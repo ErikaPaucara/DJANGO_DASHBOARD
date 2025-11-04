@@ -1,0 +1,75 @@
+/* static/css/ibcs_print.css */
+
+/* ----------------------------------- */
+/* 1. Estilo General IBCS */
+/* ----------------------------------- */
+body {
+    font-family: 'Arial Narrow', Arial, sans-serif; /* Fuente principal IBCS */
+    color: #333;
+    line-height: 1.4;
+    background-color: #f0f0f0; /* Fondo gris para distinguirlo del contenedor */
+}
+
+h1, h2, h3 {
+    font-family: 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold; /* Tipografía IBCS */
+    margin-top: 0.5em;
+    margin-bottom: 0.3em;
+}
+
+/* Estilo para los gráficos (colores de IBCS) */
+.grafico-container {
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: white;
+}
+/* Ejemplo de barra de plan (PL) en gris claro */
+.pl-bar {
+    background-color: #AAAAAA; 
+}
+/* Ejemplo de barra real (AC) en negro sólido */
+.ac-bar {
+    background-color: #000000;
+}
+
+
+/* ----------------------------------- */
+/* 2. Formato de Página Tamaño Carta */
+/* ----------------------------------- */
+
+/* Contenedor que simula la hoja Carta */
+.page-container {
+    /* Dimensiones de papel Carta (8.5in x 11in) convertidas a píxeles o usar 'cm' */
+    width: 21.59cm;  /* 8.5 inches */
+    min-height: 27.94cm; /* 11 inches */
+    margin: 20px auto;
+    padding: 2cm;
+    background: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ----------------------------------- */
+/* 3. Estilos Específicos para Impresión (PDF) */
+/* ----------------------------------- */
+
+@media print {
+    body {
+        /* Restablecer margen y sombra al imprimir para que se ajuste al papel */
+        margin: 0;
+        padding: 0;
+        background-color: white;
+    }
+    .page-container {
+        /* Asegurar que el contenedor ocupe toda la página */
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always; /* Si hay varias páginas */
+    }
+    /* Ocultar elementos que no deben aparecer en el PDF */
+    .print-button, .sidebar {
+        display: none;
+    }
+}
