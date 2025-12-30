@@ -1,27 +1,46 @@
 version: '3.8'
+
 services:
   appseed-app:
     container_name: appseed_app
     restart: always
     build: .
+    #  redes originales
     networks:
       - db_network
       - web_network
+    # IMPORTANTE: Ejecutamos Django
+    command: python manage.py runserver 0.0.0.0:8000
+    depends_on:
+      - dash-charts
+
+  # NUEVO: Este servicio es el que "cura" el cuadro en blanco
+  dash-charts:
+    container_name: dash_charts
+    restart: always
+    build: .
+    ports:
+      - "8050:8050"
+    networks:
+      - web_network
+    # Ejecutamos el archivo que ya lograste hacer funcionar
+    command: python apps/dashboards_dash/dash_app.py
+
   nginx:
     container_name: nginx
     restart: always
     image: "nginx:latest"
     ports:
-      - "5085:5085"
+      - "8001:80" # Cambié 5085 por 8001 para que entres como lo haces ahora
     volumes:
       - ./nginx:/etc/nginx/conf.d
     networks:
       - web_network
     depends_on: 
       - appseed-app
+
 networks:
   db_network:
     driver: bridge
   web_network:
     driver: bridge
- 
